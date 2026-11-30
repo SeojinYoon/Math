@@ -28,3 +28,4 @@ To me, mathematics is about quantifying phenomena into models and exploring them
 $$
 \begin{bmatrix} \mathbf{x}' \\ 1 \end{bmatrix} = \begin{bmatrix} R & T \\ 0 & 1 \end{bmatrix} \begin{bmatrix} \mathbf{x} \\ 1 \end{bmatrix}
 $$
+

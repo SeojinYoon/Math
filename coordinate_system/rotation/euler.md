@@ -197,3 +197,14 @@ For any given arbitrary rotation, we can calculate the three angles through Inve
 
 **Gimbal Lock** As seen in the algebraic proof, there are infinitely many solutions for $\psi$ and $\phi$ when $\cos\theta = 0$ (i.e., $\theta = \pm 90^\circ$) because the denominator becomes zero. 
 
+# Exponential Function
+
+I used to be confused about how $e^{-st}$ (where $s = a + bi$) works when we vary its parameters, because the function fundamentally involves three variables ($a$, $b$, and $t$). Most lectures describe the trace of this function as a circle, while in general it can also form a spiral. Here, I want to explain in detail how those trajectories emerge when we observe the function in the right space.
+
+To see these trajectories, we need to observe the values of $e^{-st}$ as $t$ flows over time within the complex plane—using the real part as the horizontal axis and the imaginary part as the vertical axis. Within this plane, we can break down the distinct roles of $a$ and $b$ in $e^{-st} = e^{-at} \cdot e^{-ibt}$:
+- $a$ (the real part) determines the radial decay or growth rate—how fast the radius $e^{-at}$ shrinks toward zero ($a > 0$) or expands outward ($a < 0$) over time.
+- $b$ (the imaginary part) determines the angular velocity—how fast the point rotates around the origin.
+
+A pure circular trace appears when $a = 0$. In that case, the radial factor $e^{-at}$ stays fixed at $1$, leaving only $e^{-ibt}$, which varies solely through its imaginary exponent. For example, suppose we fix $b = \frac{\pi}{2}$. When $t = 0$, the function equals $1$. When $t = 1$, it becomes $e^{-i\frac{\pi}{2}}$, and when $t = 2$, it becomes $e^{-i\pi}$—meaning that each unit step in $t$ rotates the point clockwise by $90$ degrees in the complex plane. When we let $t$ vary continuously rather than in discrete steps, the trace forms a complete circle.
+
+If $a \neq 0$, this circular rotation combines with the changing radius $e^{-at}$, turning the circle into an inward or outward spiral. To put it simply, $e^{-st}$ can be understood in two steps: first, setting $s$ ($a$ and $b$) fixes the rate of radial change and angular speed; second, letting $t$ vary traces the resulting circle or spiral in the complex plane.

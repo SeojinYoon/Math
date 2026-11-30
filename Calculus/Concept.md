@@ -1,4 +1,11 @@
 
+# Terms
+
+- integral: 적분
+- integrand: 피적분함수
+- derivative: 도함수
+- antiderivative: 역도함수
+
 # L'Hôpital's rule
 
 L'Hôpital's rule is a method in calculus used to evaluate limits of indeterminate forms (specifically $\frac{0}{0}$ or $\frac{\pm\infty}{\pm\infty}$) by differentiating the numerator and the denominator separately.
@@ -294,7 +301,6 @@ A bound variable serves a mathematically identical role in both discrete and con
 - In discrete settings, an integer index $i$ points to elements in a sequence or vector to compute sums ($\sum_i a_i$).
 - In continuous settings, a real-valued variable $x$ acts as a continuous index pointing to values on a function curve to evaluate integrals ($\int f(x) \, dx$).
 
-
 ### Core Property: Invariance Under Variable Renaming
 
 The value of a definite integral depends only on the integrand and the limits of integration. Therefore, replacing the dummy variable with any other symbol does not alter the result: $$\int_{a}^{b} f(x) \, dx = \int_{a}^{b} f(t) \, dt = \int_{a}^{b} f(u) \, du$$
@@ -317,6 +323,10 @@ In the Fundamental Theorem of Calculus (FTC), consider a function $F(x)$ defined
 
 > **Variable Shadowing (Collision):**  
 > Writing $\int_{a}^{x} f(x) \, dx$ creates a notation collision: $x$ simultaneously represents a fixed boundary and a variable of integration. To avoid ambiguity and mathematical errors, the internal integration variable must be separated using a different symbol such as $t$, $u$, or $\tau$.
+
+## Average
+
+The value of a definite integral represents the total area under a function from the lower bound to the upper bound. On top of that, if we divide this integral value by the distance between the lower and upper bounds, we get the average value of the function across that interval—in other words, its average height. Therefore, taking a definite integral over a unit interval directly finds the function's average height across that range.
 
 # Integral
 
@@ -367,3 +377,116 @@ $$\text{Rectangle Area} = \underbrace{f'(x)}_{\text{Rate } \left(\frac{dy}{dx}\r
 * **The Visual Proxy:** The total 2D area under the $f'(x)$ curve.
 * **The Underlying Truth:** Stacking those rectangular areas is algebraically identical to stringing together infinitesimal changes of state ($dy$), reconstructing the total net change:
   $$\int_{a}^{b} f'(x) \, dx = \int_{y(a)}^{y(b)} dy = f(b) - f(a)$$
+
+# Substitution, Change of Variables
+
+The goal of substitution is to easily find an antiderivative by replacing a complex composite function with a simple variable, transforming the integral into a form to which basic integration formulas apply.
+
+## Substitution with Indefinite Integrals
+
+**Theorem**
+
+Let $u = g(x)$, where $g'(x)$ is continuous over an interval, let $f(x)$ be continuous over the corresponding range of $g$, and let $F(x)$ be an antiderivative of $f(x)$. Then, 
+
+$$\begin{aligned}
+\int f[g(x)]g'(x)\,dx &= \int f(u)\,du \\
+   &= F(u) + C \\ 
+   &= F(g(x)) + C
+\end{aligned}$$
+
+Ultimately, such a substitution holds only when there exists a valid bridging rule that connects the new element smoothly to the outer context.
+
+**Proof**
+
+Let $f, g, u,$ and $F$ be as specified in the theorem. Then
+
+$$\begin{aligned}
+\frac{d}{dx}F(g(x)) &= F'(g(x))g'(x) \\
+&= f[g(x)]g'(x)
+\end{aligned}$$
+
+Integrating both sides with respect to $x$, we see that
+
+$$\int f[g(x)]g'(x)dx = F(g(x)) + C$$
+
+If we now substitute $u = g(x)$, and $du = g'(x)dx$, we get
+
+$$\begin{aligned}
+\int f[g(x)]g'(x)dx &= \int f(u)du \\ &= F(u) + C \\ &= F(g(x)) + C
+\end{aligned}$$
+
+**Example**
+
+Returning to the problem we looked at originally, we let $u=x^2 - 3$ and then $du = 2xdx$. Rewrite the integral in terms of $u$:
+
+$$\int \underbrace{(x^2 - 3)^3}_{u} \underbrace{(2x\,dx)}_{du} = \int u^3\,du.$$
+
+Using the power rule for integrals, we have
+
+$$\int u^3du = \frac{u^4}{4} + C$$
+
+Substitute the original expression for $x$ back into the solution:
+
+$$\frac{u^4}{4} + C = \frac{(x^2 - 3)^4}{4} + C$$
+
+**Problem-Solving Strategy**
+
+1. Look carefully at the integrand and select an expression $g(x)$ within the integrand to set equal to $u$. Let's select $g(x)$ such that $g'(x)$ is also part of the integrand.
+2. Substitue $u = g(x)$ and $du = g'(x)dx$ into the integral
+3. We should now be able to evaluate the integral with respect to $u$. If the integral can't be evaluated we need to go back and select a different expression to use as $u$.
+4. Evaluate the integral in terms of $u$
+5. Write the result in terms of $x$ and the expression $g(x)$
+
+## Substitution for Definite Integrals
+
+If we change variables in the integrand, the limits of integration change as well.
+
+**Theorem**
+
+Let $u = g(x)$ and $g'$ be continuous over an interval $[a, b]$, and let $f$ be continuous over the range of $u = g(x)$. Then,
+
+$$\int_{a}^{b} f(g(x)) g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+
+**Proof**
+
+$$
+\begin{aligned}
+\int_{a}^{b} f[g(x)]g'(x)\,dx &= F(g(x))\big|_{x=a}^{x=b} \\
+&= F(g(b)) - F(g(a)) \\
+&= F(u)\big|_{u=g(a)}^{u=g(b)} \\
+&= \int_{g(a)}^{g(b)} f(u)\,du,
+\end{aligned}
+$$
+
+**An Intuitive Analogy**
+
+Consider the following sentence:
+
+"I went to Everland many times."
+
+We can decompose this sentence into three nested layers:
+
+- Outer frame ($F$): I went to [ ? ]
+- Intermediate layer ($f$): [ ? ] many times
+- Inner variable ($x$): Everland
+
+Now, suppose we specify Everland ($x$) into a more specific object, the wooden coaster, by defining a substitution $x = g(u)$:
+- New variable ($u$): roller coaster
+- Transformed variable ($g(u)$): the wooden coaster
+
+If we perform a naive, direct substitution of $x = g(u)$ into the original sentence, we get:
+
+"I went to the wooden coaster many times."
+
+While technically understandable, saying "go to the wooden coaster" sounds unnatural; "go to ride the wooden coaster" is far more appropriate.
+
+The fact that modifying an inner element makes the entire sentence awkward reveals a key structural principle: the inner variable and the outer frame are not independent—they are interdependent. Because the wooden coaster does not naturally fit the destination frame I went to [ ? ] in the same way Everland does, changing the inner element requires a compensatory adjustment in the intermediate layer to restore structural coherence.
+
+By adjusting the intermediate layer from [ ? ] many times to ride [ ? ] many times, the sentence aligns smoothly with the outer frame:
+
+"I went to ride the wooden coaster many times."
+
+In integration by substitution, this mirrors why replacing $x$ with $g(u)$ is not enough on its own: to keep the integral compatible with the outer operator ($\int \cdots du$), the intermediate differential must also be adjusted ($dx \rightarrow g'(u)\,du$).
+
+## Change of Variables in Multiple Integrals
+

@@ -801,6 +801,14 @@ As the order of the differential equation increases, Step 4 becomes computationa
 
 # Convolution
 
+## Definition and Core Intuition
+
+**Convolution** (denoted as $f * g$) is a mathematical operation that takes two functions, $f$ and $g$, and produces a third function expressing how the shape of one is modified, weighted, or blended by the other.
+
+Formally, for continuous functions, it is defined as the integral of the product of the two functions after one is reversed and shifted:
+
+$$(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) \, d\tau$$
+
 ## Origins
 
 ### Probability Theory
@@ -895,3 +903,16 @@ Convolution is a mathematical operation, whereas the Convolution Theorem is a fu
 - Expression
     - Convolution: $$(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) \, d\tau$$
     - Convolution Theorem: $$\mathcal{L}\{f * g\} = F(s) \cdot G(s)$$ $$\text{or} \quad \mathcal{F}\{f * g\} = F(\omega) \cdot G(\omega)$$
+
+## Property
+
+### Commutativity
+
+The one of beautiful property of Convolution is that the convolution satisfies commutativity. In other words, the final result is same whether we select f or g as sliding function.
+
+$$(f * g)(t) = (g * f)(t)$$
+$$\int_{-\infty}^{\infty} f(\tau)g(t - \tau)\,d\tau = \int_{-\infty}^{\infty} g(\tau)f(t - \tau)\,d\tau$$
+
+It is obvious if you look at it.
+
+$$ f * g \underset{\mathcal{L}}{\leadsto} F(s)G(s) = G(s)F(s)$$
