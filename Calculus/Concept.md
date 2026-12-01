@@ -382,6 +382,62 @@ $$\text{Rectangle Area} = \underbrace{f'(x)}_{\text{Rate } \left(\frac{dy}{dx}\r
 
 The goal of substitution is to easily find an antiderivative by replacing a complex composite function with a simple variable, transforming the integral into a form to which basic integration formulas apply.
 
+# Background
+
+Substitution is a simplification methodology consisting of **Direct Substitution** and **Inverse Substitution**. The fundamental difference between the two lies in whether we **leverage an already existing composite structure** or **forcefully inject a new composite relationship to break down the rigid shell** of the original expression.
+
+## Direct Substitution / u-Substitution
+
+This method leverages the structure of the **Chain Rule in reverse** to unwrap and simplify a complex integrand using a new variable $u$. It applies when the integrand already contains a composite function paired with the derivative of its inner function, allowing us to compress the expression by stripping away the existing composite layer.
+
+- **Defining equation:** $u = g(x)$
+- **Integral formula:**
+  $$\int_{a}^{b} f(g(x)) g'(x) \, dx = \int_{g(a)}^{g(b)} f(u) \, du$$
+- **Mechanism:**
+  - Set the inner function $g(x)$ as $u$: $u = g(x)$.
+  - Differentiate both sides with respect to $x$ to obtain $du = g'(x) \, dx$.
+  - Replace the $g'(x) \, dx$ term with $du$, absorbing the existing derivative factor.
+  - Update the limits of integration using $u = g(x)$, changing the interval from $[a, b]$ to $[g(a), g(b)]$.
+- **Example:**
+  $$\int_{0}^{1} 2x e^{x^2} \, dx$$
+  - **Substitution setup:** Set $u = x^2$ since the exponent $x^2$ is complex.
+  - **Differential conversion:** Differentiating gives $du = 2x \, dx$, so the $2x$ factor in front and $dx$ are absorbed together into $du$.
+  - **Updating limits of integration:** $x = 0 \Rightarrow u = 0^2 = 0$, $x = 1 \Rightarrow u = 1^2 = 1$.
+  - **Evaluation:** $\int_{0}^{1} e^u \, du = [e^u]_{0}^{1} = e - 1$.
+
+---
+
+## Inverse Substitution
+
+Unlike direct substitution, this method intentionally **introduces a new composite relationship** ($x = g(u)$) to break down a difficult algebraic structure (such as radicals or irreducible fractions) that cannot be integrated directly. By re-parametrizing the original variable $x$ in terms of $u$, we transform the integrand into an algebraically tractable form, at the cost of introducing the scaling factor $g'(u)$.
+
+- **Defining equation:** $x = g(u)$
+- **Integral formula:**
+  $$\int_{a}^{b} f(x) \, dx = \int_{c}^{d} f(g(u)) g'(u) \, du \quad (\text{where } g(c)=a \text{ and } g(d)=b)$$
+- **Mechanism:**
+  - Introduce a new function $g(u)$ to break down the difficult algebraic structure of the expression.
+  - Differentiate both sides with respect to $u$ to obtain $dx = g'(u) \, du$.
+  - Replace every $x$ in the integral with $g(u)$ and $dx$ with $g'(u) \, du$.
+  - Find the new limits of integration, $c$ and $d$, satisfying $g(c) = a$ and $g(d) = b$ (i.e., $c = g^{-1}(a)$ and $d = g^{-1}(b)$).
+- **Example (Trigonometric Substitution):**
+  $$\int_{0}^{1} \sqrt{1 - x^2} \, dx$$
+  - **Limitation of direct substitution:** Attempting direct substitution with $u = 1 - x^2$ requires $du = -2x \, dx$, which is not feasible since there is no factor of $x$ in the original integrand.
+  - **Substitution setup:** Set $x = \sin u$ to eliminate the radical using the trigonometric identity $1 - \sin^2 u = \cos^2 u$ (restricting $u \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ so that the inverse function exists).
+  - **Differential conversion**: Differentiating $x = \sin u$ gives $dx = \cos u \, du$, introducing the new scaling factor $\cos u$ into the integrand when replacing $dx$
+  - **Updating limits of integration:** $\sin c = 0 \Rightarrow c = 0$, $\sin d = 1 \Rightarrow d = \frac{\pi}{2}$.
+  - **Evaluation:**
+    $$\int_{0}^{\pi/2} \sqrt{1 - \sin^2 u} \cdot \cos u \, du = \int_{0}^{\pi/2} \cos^2 u \, du = \frac{\pi}{4}$$
+
+---
+
+## Key Conceptual Takeaway
+
+| Feature | Direct Substitution ($u = g(x)$) | Inverse Substitution ($x = g(u)$) |
+| :--- | :--- | :--- |
+| **Core Intuition** | **Unwrapping** an existing composite structure via the reverse Chain Rule | **Injecting** a new composite structure to break down a rigid algebraic form |
+| **Role of Derivative** | Absorbs $g'(x)\,dx$ already present in the integrand into $du$ | Introduces a new scaling factor $g'(u)\,du$ into the integrand |
+| **Extension to $\mathbb{R}^n$** | Limited to 1D algebraic compression | Direct foundation for **coordinate transformations** (e.g., Polar, Jacobian) |
+   
 ## Substitution with Indefinite Integrals
 
 **Theorem**
