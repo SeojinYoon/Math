@@ -384,7 +384,13 @@ The goal of substitution is to easily find an antiderivative by replacing a comp
 
 # Background
 
-Substitution is a simplification methodology consisting of **Direct Substitution** and **Inverse Substitution**. The fundamental difference between the two lies in whether we **leverage an already existing composite structure** or **forcefully inject a new composite relationship to break down the rigid shell** of the original expression.
+Substitution is a simplification methodology consisting of Direct Substitution and Inverse Substitution. The fundamental difference between the two lies in whether we leverage an already existing composite structure or forcefully inject a new composite relationship to break down the rigid shell of the original expression. In other words, Direct Substitution compresses a complex chunk into a simpler new variable, while Inverse Substitution reshapes the problem into an alternative form that fits a solvable format.
+
+## Direction of substitution
+
+By convention, we place an expression of the input variable on the right-hand side (RHS) and the output variable on the left-hand side (LHS). We refer to $u = x^2$ as **direct substitution** because we obtain the value of the new variable $u$ directly by plugging the original variable $x$ into the right-hand side. In contrast, in **inverse substitution** ($x = \sin u$), the direction is reversed: we obtain the original variable $x$ as the output when we set the new variable $u$ as the input (requiring the inverse function $u = g^{-1}(x)$ to update the limits of integration).
+
+The core difference lies in whether we define a new character ($u$) in terms of the existing character ($x$), or define the existing character ($x$) in terms of a newly introduced one ($u$).
 
 ## Direct Substitution / u-Substitution
 
@@ -499,9 +505,7 @@ If we change variables in the integrand, the limits of integration change as wel
 
 **Theorem**
 
-Let $u = g(x)$ and $g'$ be continuous over an interval $[a, b]$, and let $f$ be continuous over the range of $u = g(x)$. Then,
-
-$$\int_{a}^{b} f(g(x)) g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+Let $u = g(x)$ and $g'$ be continuous over an interval $[a, b]$, and let $f$ be continuous over the range of $u = g(x)$. Then, $$\int_{a}^{b} f(g(x)) g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
 
 **Proof**
 
@@ -546,3 +550,112 @@ In integration by substitution, this mirrors why replacing $x$ with $g(u)$ is no
 
 ## Change of Variables in Multiple Integrals
 
+**Core concept: redefining the protagonists**
+
+Performing **inverse substitution** in a double integral means redefining our original protagonists $(x, y)$ in terms of newly introduced variables $(u, v)$: $$x = g(u, v), \quad y = h(u, v)$$
+
+Unlike a single integral where we track the change in a 1D interval ($dx$), a double integral requires tracking how a **2D differential area** ($dA = dx\,dy$) transforms between the two coordinate systems.
+
+**Why we need the Jacobian (Area scaling factor)**
+
+When the new variables $(u, v)$ take small steps ($\Delta u, \Delta v$), the original variables $(x, y)$ are pulled along curved paths. Locally around a point $(u_0, v_0)$, this deformed patch is approximated by a parallelogram spanned by two tangent vectors: $$\Delta u\,\mathbf{r}_u = \Delta u \left\langle \frac{\partial x}{\partial u}, \frac{\partial y}{\partial u} \right\rangle, \quad \Delta v\,\mathbf{r}_v = \Delta v \left\langle \frac{\partial x}{\partial v}, \frac{\partial y}{\partial v} \right\rangle$$
+
+To match the area format properly, we compute the **absolute value of the Jacobian determinant**, which acts as the local **area scaling factor**:
+$$\left| \det(J) \right| = \left| \frac{\partial(x, y)}{\partial(u, v)} \right| = \left| \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u} \right|$$
+
+**Putting It All Together**
+
+Multiplying this scaling factor by the differential area in the $uv$-plane ($du\,dv$) gives the exact differential area in the $xy$-plane:
+$$dA = dx\,dy = \left| \frac{\partial(x, y)}{\partial(u, v)} \right| du\,dv$$
+
+Finally, we substitute $x = g(u, v)$ and $y = h(u, v)$ into the integrand and transform the domain $R$ into $G$:
+$$\iint_R f(x, y)\,dx\,dy = \iint_G f\big(g(u, v), h(u, v)\big) \left| \frac{\partial(x, y)}{\partial(u, v)} \right| du\,dv$$
+
+**Example**
+
+Evaluate the iterated integral by changing variables to polar coordinates ($x = r\cos\theta$, $y = r\sin\theta$):
+$$\int_{0}^{2} \int_{0}^{\sqrt{2x - x^2}} \sqrt{x^2 + y^2}\,dy\,dx$$
+
+1. Extract & Transform the Region Boundaries
+
+   From the original integration limits, the region $R$ is defined by two inequalities:
+   $$0 \le x \le 2, \qquad 0 \le y \le \sqrt{2x - x^2}$$
+
+2. Pure Algebraic Substitution (Inequality System)
+
+   Substitute $x = r\cos\theta$ and $y = r\sin\theta$ (with $r \ge 0$) directly into the inequalities:
+   - $0 \le r\cos\theta \le 2$
+   - $0 \le r\sin\theta \le \sqrt{2r\cos\theta - r^2\cos^2\theta}$
+
+   Determine $\theta$ limits (from non-negativity conditions): For $r > 0$, the lower bounds require $\cos\theta \ge 0$ and $\sin\theta \ge 0$ simultaneously, restricting $\theta$ to the first quadrant: $$0 \le \theta \le \frac{\pi}{2}$$
+
+   Determine $r$ limits (from the upper curve): Since both sides of $r\sin\theta \le \sqrt{2r\cos\theta - r^2\cos^2\theta}$ are non-negative, square both sides:
+
+   $$\begin{aligned}
+   r^2\sin^2\theta &\le 2r\cos\theta - r^2\cos^2\theta \\
+   r^2(\sin^2\theta + \cos^2\theta) &\le 2r\cos\theta \\
+   r^2 &\le 2r\cos\theta \implies 0 \le r \le 2\cos\theta
+   \end{aligned}$$
+
+3. Transform the Integrand & Differential Area (Jacobian)
+
+   Integrand:
+   $$\sqrt{x^2 + y^2} = \sqrt{r^2(\cos^2\theta + \sin^2\theta)} = r \quad (r \ge 0)$$
+
+   Jacobian Scaling Factor:
+   $$|J(r, \theta)| = \left| \det \begin{pmatrix} \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} \\ \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} \end{pmatrix} \right| = \left| \det \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} \right| = |r(\cos^2\theta + \sin^2\theta)| = r$$
+
+   Differential Area:
+   $$dy\,dx = |J(r, \theta)|\,dr\,d\theta = r\,dr\,d\theta$$
+
+4. Set Up and Evaluate the Iterated Integral
+
+   Substitute the transformed limits, integrand, and area element into the double integral:
+   $$\begin{aligned}
+   \int_{0}^{2} \int_{0}^{\sqrt{2x - x^2}} \sqrt{x^2 + y^2}\,dy\,dx &= \int_{0}^{\pi/2} \int_{0}^{2\cos\theta} r \cdot (r\,dr\,d\theta) \\
+   &= \int_{0}^{\pi/2} \int_{0}^{2\cos\theta} r^2\,dr\,d\theta
+   \end{aligned}$$
+
+5. Inner Integral (with respect to $r$, holding $\theta$ constant)
+   $$\int_{0}^{2\cos\theta} r^2\,dr = \left[ \frac{1}{3}r^3 \right]_{0}^{2\cos\theta} = \frac{8}{3}\cos^3\theta$$
+
+6. Outer Integral (with respect to $\theta$)
+   $$\frac{8}{3} \int_{0}^{\pi/2} \cos^3\theta\,d\theta = \frac{8}{3} \int_{0}^{\pi/2} (1 - \sin^2\theta)\cos\theta\,d\theta$$
+   Using direct 1D substitution $u = \sin\theta$, $du = \cos\theta\,d\theta$ (limits $0 \to 1$):
+   $$= \frac{8}{3} \int_{0}^{1} (1 - u^2)\,du = \frac{8}{3} \left[ u - \frac{1}{3}u^3 \right]_{0}^{1} = \frac{8}{3}\left(\frac{2}{3}\right) = \mathbf{\frac{16}{9}}$$
+   
+# Iterated Integrals
+
+A double integral $\iint_R f(x, y)\,dA$ represents the total accumulation of a two-variable function (such as volume under a surface $z = f(x, y)$) over a 2D region $R$. Because we cannot integrate with respect to two variables simultaneously, we convert the double integral into an **iterated integral**—a nested sequence of two single-variable integrals evaluated from the inside out:
+
+$$\iint_R f(x, y)\,dA = \int_{a}^{b} \left( \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy \right) dx$$
+
+* **Inside-Out Evaluation:** First, we integrate the inner integral with respect to one variable while treating the other as a constant. Then, we integrate the resulting expression with respect to the remaining outer variable.
+* **Computational Bridge:** Iterated integrals turn an abstract 2D area/volume problem into familiar 1D Fundamental Theorem of Calculus steps.
+
+---
+
+## Inner vs. Outer Variable Dependency (The Slicing Model)
+
+Because of this inside-out structure, an iterated integral relies on an asymmetric relationship between the two variables. Here, $y = g_1(x)$ and $y = g_2(x)$ represent the bottom and top boundary curves of the region at a fixed $x$:
+
+| Dimension | Outer Variable ($x$) | Inner Variable ($y$) |
+| :--- | :--- | :--- |
+| **Role** | **Controller / Slicer** (held constant during inner integration) | **Follower** (varies vertically along the slice at a fixed $x$) |
+| **Integration Limits** | Must be **pure constants** ($a, b$) to yield a final scalar value | Can be **functions of the outer variable** ($g_1(x), g_2(x)$) |
+| **Geometric Meaning** | Accumulates all slices from $a$ to $b$ to form the total volume | Computes the area of a single cross-sectional slice $A(x)$ |
+
+* **Strict Dependency Rule:** Inner limits may depend *only* on the outer variable(s), never vice versa. Once the inner integral is evaluated, its variable is integrated out completely, leaving a single-variable function of the outer variable.
+
+---
+
+## Reversing the Order of Integration (Fubini’s Theorem)
+
+If $f(x, y)$ is continuous over a bounded region $R$, the order of integration ($dy\,dx$ vs. $dx\,dy$) can be reversed without changing the final value:
+
+$$\iint_R f(x, y)\,dA = \int_{a}^{b} \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx = \int_{c}^{d} \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$$
+
+Because of the **Dependency Rule**, how you swap the order depends on the geometry of the domain:
+
+* **Rectangular Domains:** Since all limits are constants ($a \le x \le b$, $c \le y \le d$), the variables are independent—simply swap the integral signs and their limits.
+* **General (Curved) Domains:** Do **not** blindly swap the inner and outer limits. Reversing the order means switching which variable acts as the **Controller** and which acts as the **Follower**, requiring you to re-describe the same region $R$ along the new slicing direction (vertical $\leftrightarrow$ horizontal).

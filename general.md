@@ -48,3 +48,21 @@ $$
     속내를 잘 알지 못하는 대상은 온전히 신뢰할 수 없다. 당장 눈앞에서 뛰어난 성과를 내더라도, 그 기저에 깔린 작동 원리를 모른다면 다음에도 동일하게 재현될지 확신할 수 없기 때문이다. 나아가 내부 메커니즘을 알지 못하면, 그 함수를 전혀 다른 문제 영역으로 확장해 응용하는 일 역시 불가능하다.
 
 결국 머리가 아플 정도의 에너지를 쏟아가며 상자 안을 들여다보는 이유는 분명하다. 단순한 사용자를 넘어, 고장 난 것을 고치고(Task), 새로운 것을 만들어내며(Generative), 불확실한 상황 속에서도 흔들리지 않는 확신(Trust)을 얻기 위함이다.
+
+# Substitution and Transformation
+
+Substitution is an algebraic action-replacing a variable or expression with an equivalent one to simplify an equation or integral. Transformation is a geometryic mapping-a function $T$ that takes points, curves, or entire regions from one coordinate space and moves them to another.
+
+In calculus, they are two sides of the same coin: a transformation is the underlying geometric map, and substitution is the algebraic step you perform when you plug that map into an integral.
+
+Example:
+
+Suppose the original expression is: $$ y = (2x + 1)^3 $$
+
+We don't want to handle it because the expression within parentheses is too complex
+
+# Equation
+
+When we set an equation, we usually set new variable on the left side and concrete expression on the right side. 
+
+Mostly we put an expression related to input variable to right side and output to the left side. 
