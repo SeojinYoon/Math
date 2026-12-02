@@ -474,9 +474,8 @@ Q.E.D. (Quod Erat Demonstrandum - Which was to be demonstrated)
 
 # Laplace transform
 
-The Laplace transform is a mathematical tool that converts a complex differential equation in the time domain into an easy-to-solve algebraic equation in the complex frequency domain.
+The Laplace transform is a mathematical tool that converts a complex differential equation in the time domain into an easy-to-solve algebraic equation in the complex frequency domain ($t \rightarrow s$).
 
-$$ t \rightarrow s $$
 $$\mathcal{L}\{f\}(s) = \int_{0}^{\infty} f(t)e^{-st} \, dt$$
 
 It decomposes a signal into building blocks of the form $e^{-st} = e^{-(\sigma + j\omega)t}$, where each component plays a specific role: the real factor $e^{-\sigma t}$ damps growing signals to guarantee convergence, while the imaginary factor $e^{-j\omega t}$ captures their oscillations. Crucially, because differentiating an exponential simply pulls down the constant ($\frac{d}{dt} e^{st} = s \cdot e^{st}$), time differentiation becomes simple multiplication by $s$ ($\frac{d}{dt} \to s$), transforming calculus into basic algebra. 
@@ -528,6 +527,33 @@ The true essence of the Laplace transform formula, $F(s) = \int_0^\infty f(t) e^
 "How much of the fundamental wave component ($e^{-st}$)—oscillating at frequency $\omega$ and decaying at rate $\sigma$—is present within an arbitrary, complex signal $f(t)$?"
 
 It is a process of decomposing and measuring these individual wave components, and the outcome of this measurement is precisely the function of $s$, denoted as $F(s)$.
+
+## Break down
+
+### 1. Basis function: $e^{-st}$
+
+A time-varying basis function (or signal) governed by the complex parameter $s = a + bi$, where $e^{-st} = e^{-at}(\cos bt - i\sin bt)$:
+- Imaginary part ($b$): Determines the oscillation frequency (angular speed of rotation).
+- Real part ($a$): Determines the decay or growth rate of the amplitude, as well as convergence or divergence as $t \to \infty$ ($a > 0$ decays to $0$; $a < 0$ diverges).
+
+### 2. Integral: $\int_{0}^{\infty} e^{-st}\,dt$
+
+The continuous accumulation (summation) of all values of the basis function $e^{-st}$ from $t = 0$ to $\infty$.
+- Integrating over $t$ collapses the time dimension, leaving a single complex value ($\frac{1}{s}$ for $a > 0$) that represents the net accumulated area of that basis function across all time.
+- As $\vert{}b\vert{}$ increases, rapid oscillation causes positive and negative values to cancel out, driving the total accumulated value toward $0$.
+
+### 3. Laplace Transform: $F(s) = \int_{0}^{\infty} f(t)e^{-st}\,dt$
+
+The continuous accumulation of the product between a target function $f(t)$ and the basis function $e^{-st}$ from $t = 0$ to $\infty$.
+
+- Mathematically, this acts as an inner product (projection) in function space, measuring how much of the basis component $e^{-st}$ is contained within $f(t)$.
+- Integrating over $t$ transforms a time-domain function $f(t)$ into a complex frequency-domain representation $F(s)$, assigning a specific complex weight (amplitude and phase) to each basis parameter $s$.
+
+### 4. Goal & Scope: Mapping $f(t) \rightarrow F(s)$
+
+The Laplace transform itself stops at mapping $f(t)$ to $F(s)$ across all valid complex parameters $s$ (the Region of Convergence); what you do with $F(s)$ belongs to subsequent analysis steps:
+- Scope of the Transform: Translates a time-domain function $f(t)$ into a complex-frequency map $F(s)$—not solving for a single value of $s$, but evaluating the projection across all $s = a + bi$.
+- Downstream Applications (Post-Transform): Once $F(s)$ is obtained, separate operations use it to solve differential equations algebraically, analyze system stability via poles (where the denominator of $F(s)$ equals $0$), or recover $f(t)$ through the inverse transform ($\mathcal{L}^{-1}$).
 
 ## How Multiplying a Real Signal by $e^{-j\omega t}$ "Rotates" It
 
@@ -896,7 +922,7 @@ In the 1780s, Pierre-Simon Laplace introduced generating functions and integral 
 
 $$\mathcal{L}^{-1}\{F(s) \cdot G(s)\} = (f * g)(t) = \int_{0}^{t} f(\tau)g(t - \tau) \, d\tau$$
 
-## Convolution and Convolution Theorem
+## Convolution Theorem
 
 Convolution is a mathematical operation, whereas the Convolution Theorem is a fundamental property that connects this operation across different mathematical domains (such as time/spatial and frequency domains). In other words, the Convolution Theorem states that the Laplace transform of the convolution of two signals is equal to the product of their individual Laplace transforms.
 
