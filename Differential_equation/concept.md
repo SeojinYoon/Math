@@ -827,13 +827,13 @@ As the order of the differential equation increases, Step 4 becomes computationa
 
 # Convolution
 
-## Definition and Core Intuition
-
-**Convolution** (denoted as $f * g$) is a mathematical operation that takes two functions, $f$ and $g$, and produces a third function expressing how the shape of one is modified, weighted, or blended by the other.
-
-Formally, for continuous functions, it is defined as the integral of the product of the two functions after one is reversed and shifted:
-
 $$(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) \, d\tau$$
+
+Convolution evaluates the total effect at time $t$ by summing the persisting influences of all inputs generated across time $\tau$:
+
+* **$f(\tau)\,d\tau$:** An incremental quantity produced by a rate $f(\tau)$ over an infinitesimal time interval $d\tau$.
+* **$g(t - \tau)$:** The remaining influence (or response) at time $t$ after a time shift of $t - \tau$.
+* **$\int_{-\infty}^{\infty} (\cdot)\,d\tau$:** The accumulated sum of all weighted contributions across $\tau$.
 
 ## Origins
 
@@ -942,3 +942,4 @@ $$\int_{-\infty}^{\infty} f(\tau)g(t - \tau)\,d\tau = \int_{-\infty}^{\infty} g(
 It is obvious if you look at it.
 
 $$ f * g \underset{\mathcal{L}}{\leadsto} F(s)G(s) = G(s)F(s)$$
+

@@ -66,3 +66,11 @@ We don't want to handle it because the expression within parentheses is too comp
 When we set an equation, we usually set new variable on the left side and concrete expression on the right side. 
 
 Mostly we put an expression related to input variable to right side and output to the left side. 
+
+# Comparison
+
+In general terms, comparison is putting two things side by side and checking how similar or different they are. More formally, comparison is defined as setting a common domain that applies to both, and checking how similar or different their outputs are in the corresponding codomain. Therefore, comparison requires defining what the domain and codomain are.
+
+For time-series data, the domain is time ($t$), and for spatial data, it is space.
+
+The codomain is the space in which the observed values reside for each element in the domain. 
