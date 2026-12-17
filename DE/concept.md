@@ -943,3 +943,33 @@ It is obvious if you look at it.
 
 $$ f * g \underset{\mathcal{L}}{\leadsto} F(s)G(s) = G(s)F(s)$$
 
+## Convolution Modeling
+
+### Intuition
+
+In physics, engineering, and data analysis, building a convolution model comes down to combining two core components:
+1. $f(\tau)$ [Input Rate]: How much is entering the system per unit time (the inflow rate).
+2. $g(t - \tau)$ [Response / Scaling Rule]: How a single unit of input decays, grows, or spreads as a function of the elapsed time $(t - \tau)$.
+
+**How the Two Functions Combine**
+
+The total state $Y(t)$ at time $t$ is the cumulative sum of every past input slice multiplied by its remaining proportion after elapsed time $(t - \tau)$:$$Y(t) = \int_0^t \underbrace{f(\tau)\,d\tau}_{\text{Inflow amount at }\tau} \times \underbrace{g(t - \tau)}_{\text{Scaling factor after }(t - \tau)}$$
+
+Depending on the function placed in $g(\Delta t)$, this single operation models a wide range of real-world phenomena:
+
+$$
+\begin{array}{l|l|l}
+\textbf{Phenomenon} & \textbf{Function for } g(\Delta t) & \textbf{Physical Meaning} \\
+\hline
+\textbf{Decay} & e^{-\lambda \Delta t} & \text{Diminishes proportionally over time (radioactive decay, drug clearance)} \\
+\textbf{Growth} & e^{r \Delta t} & \text{Compounds proportionally over time (continuous interest, bacterial growth)} \\
+\textbf{Delayed Response} & \Delta t \cdot e^{-\Delta t / \tau_0} & \text{Starts at zero, peaks after a delay, and subsides (fMRI HRF, river runoff)} \\
+\textbf{Damped Oscillation} & e^{-\gamma \Delta t}\cos(\omega \Delta t) & \text{Oscillates upon impact while gradually settling (structural vibration)} \\
+\end{array}
+$$
+
+**Two Core Assumptions (LTI Conditions)**
+1. Linearity (Superposition): Past inputs do not interact with or alter each other's behavior; each slice evolves independently and simply adds up.
+2. Time-Invariance: The system's response rule $g(\Delta t)$ depends only on the elapsed time $\Delta t = t - \tau$, not on when the input originally occurred.
+
+When both conditions hold, convolving any arbitrary input rate $f(t)$ with the system's impulse response $g(t)$ predicts the exact future state of the system.
