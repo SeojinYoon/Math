@@ -43,7 +43,11 @@ Defining a differential equation involves identifying the fundamental state vari
 3. Geometric Intuition and Dimensional Reduction
     - Higher-order derivatives ( ) are difficult to visualize mentally.
     - By reducing an -th order DE into a system of DEs , we represent the dynamics as a simple geometric relationship: "At any given state , the vector  tells me exactly which direction to move." This turns calculus into geometry.
-    
+
+## Various kinds of solutions
+
+There are many kinds of solutions when solving differential equation. In this section, I will explain two kinds of solutions: The general solution and the particular solution. The general solution represents a framework of solutions that includes all possible solutions of DE. To solve a differential equation, we perform integration, which introduces an unknown integration constant. Because the value of this constant is not specified, the solution can take different forms. A solution that retains this arbitrary constant is called the **general solution**, whereas a solution in which the constant is specified using additional conditions is called a **particular solution**.
+
 # Autonomous
 
 In a differential equation, autonomous means that the independent variable does not appear explicitly in the equation.
@@ -72,10 +76,6 @@ Linearity is a mathematical property defined by $L(c_1 x_1 + c_2 x_2) = c_1 L(x_
 # Input and Ouput
 
 In engineering, an input-output relationship is sometimes described by a function such as $y = f(x)$, where $x$ is the input and $y$ is the output. This represents a static relationship: once the input is given, the output is determined directly. In contrast, a differential equation such as $y’ + p(x)y = q(x)$ describes a dynamic relationship. Here, $x$ is not the input itself, but an independent variable, often time, over which both the input $q(x)$ and the output $y(x)$ are defined. In this case, $q(x)$ acts as the input signal, and $y(x)$ is the corresponding output or response. Therefore, the key difference is not simply the symbols being used, but the type of relationship being described: $y=f(x)$ expresses a direct static mapping from input to output, whereas a differential equation expresses how the output evolves with respect to an independent variable under the influence of an input. So, finding a solution of a differential equation means finding an output function that satisfies the given rule of change. For example, $y’ = 2x$ has the solution $y = x^2 + C$, which is a function whose derivative matches the required rate of change.
-
-# Various kinds of solutions of DE
-
-There are many kinds of solutions when solving differential equation. In this section, I will explain two kinds of solutions: The general solution and the particular solution. The general solution represents a framework of solutions that includes all possible solutions of DE. To solve a differential equation, we perform integration, which introduces an unknown integration constant. Because the value of this constant is not specified, the solution can take different forms. A solution that retains this arbitrary constant is called the **general solution**, whereas a solution in which the constant is specified using additional conditions is called a **particular solution**.
 
 ## The number of integral constants
 
@@ -687,6 +687,160 @@ Let's see what the result of Laplace transform in the various case of f(t)
     $$\mathcal{L}\{t^n\} = 0 - 0 + \frac{n}{s} \int_0^\infty t^{n-1} e^{-st} \, dt = \frac{n}{s} \mathcal{L}\{t^{n-1}\} \quad (s > 0)$$
     $$\begin{aligned} \mathcal{L}\{t^n\} &= \frac{n}{s} \mathcal{L}\{t^{n-1}\} \\ &= \frac{n}{s} \cdot \frac{n-1}{s} \mathcal{L}\{t^{n-2}\} \\ &= \frac{n(n-1)(n-2)\cdots 1}{s^n} \mathcal{L}\{t^0\} \\ &= \frac{n!}{s^n} \mathcal{L}\{1\} \end{aligned}$$
 
+## Example
+
+Let's examine the Laplace transform $\mathcal{L}\{f(t)\}$ for several common functions.
+
+### Summary
+
+| $f(t)$ | $\mathcal{L}\{f(t)\} = F(s)$ | Condition |
+| :--- | :--- | :--- |
+| $1$ | $\dfrac{1}{s}$ | $s > 0$ |
+| $e^{at}f(t)$ | $F(s - a)$ | $s > a$ *(if $F$ converges for $s > 0$)* |
+| $e^{at}$ | $\dfrac{1}{s - a}$ | $s > a$ |
+| $e^{(a+bi)t}$ | $\dfrac{1}{s - (a + bi)}$ | $\operatorname{Re}(s) > a$ |
+| $\cos(at)$ | $\dfrac{s}{s^2 + a^2}$ | $s > 0$ |
+| $\sin(at)$ | $\dfrac{a}{s^2 + a^2}$ | $s > 0$ |
+| $t^n$ | $\dfrac{n!}{s^{n+1}}$ | $s > 0,\ n \in \{0, 1, 2, \dots\}$ |
+
+---
+
+### Constant: $f(t) = 1$
+
+$$
+\begin{aligned}
+\mathcal{L}\{1\} = \int_{0}^{\infty} e^{-st} \, dt
+&= \lim_{R \to \infty} \int_0^R e^{-st} \, dt \\
+&= \lim_{R \to \infty} \left[ \frac{e^{-st}}{-s} \right]_0^R \\
+&= \lim_{R \to \infty} \frac{e^{-sR} - 1}{-s} \\
+&= \frac{1}{s} \quad (s > 0)
+\end{aligned}
+$$
+
+---
+
+### Unit Step Function: $u(t)$, $u(t - a)$, and $u_{ab}(t)$
+
+Since the unilateral Laplace transform integrates only over $t \ge 0$, where $u(t) = 1$, the transform of the basic unit step function is identical to $\mathcal{L}\{1\}$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{u(t)\}
+&= \int_0^\infty u(t) e^{-st} \, dt \\
+&= \int_0^\infty 1 \cdot e^{-st} \, dt \\
+&= \left[ \frac{e^{-st}}{-s} \right]_0^\infty \\
+&= \frac{1}{s} \quad (s > 0)
+\end{aligned}
+$$
+
+For a translated unit step function $u(t - a)$ ($a \ge 0$), since $u(t - a) = 0$ for $t < a$, the lower limit of integration shifts from $0$ to $a$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{u(t - a)\}
+&= \int_a^\infty e^{-st} \, dt \\
+&= \left[ \frac{e^{-st}}{-s} \right]_a^\infty \\
+&= \frac{e^{-as}}{s} \quad (s > 0,\ a \ge 0)
+\end{aligned}
+$$
+
+*(Note: Setting $a = 0$ recovers $\mathcal{L}\{u(t)\} = \frac{1}{s}$.)*
+
+For the rectangular pulse $u_{ab}(t) = u(t - a) - u(t - b)$ ($0 \le a < b$), linearity gives:
+
+$$\mathcal{L}\{u_{ab}(t)\} = \mathcal{L}\{u(t - a)\} - \mathcal{L}\{u(t - b)\} = \frac{e^{-as} - e^{-bs}}{s} \quad (s > 0)$$
+
+> **Time-Shift Property (Second Shifting Theorem):** Delaying a signal $f(t)$ by $a$ in the time domain multiplies its Laplace transform by $e^{-as}$ in the $s$-domain.
+> $$\mathcal{L}\{u(t - a)f(t - a)\} = e^{-as}F(s) \quad (a \ge 0)$$
+
+---
+
+### Exponential Shift: $e^{at}f(t)$
+
+$$
+\begin{aligned}
+\mathcal{L}\{e^{at}f(t)\}
+&= \int_{0}^{\infty} e^{at}f(t)e^{-st} \, dt \\
+&= \int_{0}^{\infty} f(t) e^{-(s-a)t} \, dt \\
+&= F(s-a) \quad (s > a,\text{ assuming } s > 0 \text{ for } F(s))
+\end{aligned}
+$$
+
+> **Exponential Shift Formula (Frequency Shift Property):** Multiplying by $e^{at}$ in the time domain shifts $F(s)$ to the right by $a$ in the $s$-domain.
+> $$f(t) \xrightarrow{\times e^{at}} e^{at}f(t) \quad \iff \quad F(s) \xrightarrow{s \to s-a} F(s-a)$$
+
+---
+
+### Exponential: $e^{at}$
+
+Since $e^{at} = e^{at} \cdot 1$ and $\mathcal{L}\{1\} = \frac{1}{s}$:
+
+$$\mathcal{L}\{e^{at}\} = \mathcal{L}\{e^{at} \cdot 1\} = F(s - a) = \frac{1}{s - a} \quad (s > a)$$
+
+---
+
+### Complex Exponential: $e^{(a+bi)t}$
+
+Applying the same result to a complex exponent:
+
+$$\mathcal{L}\{e^{(a + bi)t}\} = \frac{1}{s - (a + bi)} \quad (\operatorname{Re}(s) > a)$$
+
+---
+
+### Trigonometric: $\cos(at)$ and $\sin(at)$
+
+Using Euler's formula, $\cos(at) = \dfrac{e^{iat} + e^{-iat}}{2}$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{\cos(at)\}
+&= \frac{1}{2}\left(\frac{1}{s - ia} + \frac{1}{s + ia}\right) \\
+&= \frac{1}{2} \cdot \frac{2s}{s^2 + a^2} \\
+&= \frac{s}{s^2 + a^2} \quad (s > 0)
+\end{aligned}
+$$
+
+Similarly, with $\sin(at) = \dfrac{e^{iat} - e^{-iat}}{2i}$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{\sin(at)\}
+&= \frac{1}{2i}\left(\frac{1}{s - ia} - \frac{1}{s + ia}\right) \\
+&= \frac{1}{2i} \cdot \frac{2ia}{s^2 + a^2} \\
+&= \frac{a}{s^2 + a^2} \quad (s > 0)
+\end{aligned}
+$$
+
+---
+
+### Power Function: $t^n$ ($n \in \{0, 1, 2, \dots\}$)
+
+Using integration by parts ($u = t^n$, $dv = e^{-st}\,dt$):
+
+$$
+\mathcal{L}\{t^n\} = \int_0^\infty t^n e^{-st} \, dt = \left[ t^n \frac{e^{-st}}{-s} \right]_0^\infty - \int_0^\infty n t^{n-1} \left(\frac{e^{-st}}{-s}\right) dt
+$$
+
+By applying L'Hôpital's rule $n$ times, the upper boundary term vanishes for $s > 0$:
+
+$$\lim_{t \to \infty} \frac{t^n e^{-st}}{-s} = -\frac{1}{s} \lim_{t \to \infty} \frac{t^n}{e^{st}} = 0$$
+
+This gives the recurrence relation:
+
+$$\mathcal{L}\{t^n\} = \frac{n}{s} \int_0^\infty t^{n-1} e^{-st} \, dt = \frac{n}{s} \mathcal{L}\{t^{n-1}\} \quad (s > 0)$$
+
+Repeating this step $n$ times and substituting $\mathcal{L}\{1\} = \frac{1}{s}$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{t^n\}
+&= \frac{n}{s} \mathcal{L}\{t^{n-1}\} \\
+&= \frac{n}{s} \cdot \frac{n-1}{s} \mathcal{L}\{t^{n-2}\} \\
+&\;\;\vdots \\
+&= \frac{n!}{s^n} \mathcal{L}\{1\} = \frac{n!}{s^{n+1}} \quad (s > 0)
+\end{aligned}
+$$
+
 ### Cases where the Laplace transform works well
 
 Because the Laplace transform introduces an exponential decay factor that suppresses the integrand, it works well in cases where this suppression guarantees convergence. In this context, the core requirement is that $f(t)$ is of exponential order (or exponential type).
@@ -777,7 +931,7 @@ The Fourier transform views a signal as a combination of persistent oscillations
 Solving an Initial Value Problem (IVP) using the Laplace transform follows a structured 4-step pipeline that maps a differential equation from the time domain ($t$) into an algebraic equation in the complex frequency domain ($s$), and then back to the time domain.
 
 
-1. Apply the Laplace Transform to Both Sides: Converts differential operators into algebraic expressions while embedding initial conditions.
+1. **Apply the Laplace Transform to Both Sides: Converts differential operators into algebraic expressions while embedding initial conditions.**
 
     Apply the Laplace transform $\mathcal{L}\{\cdot\}$ to each term of the differential equation. Using the differentiation property, replace time derivatives with algebraic terms in $s$ and let $\overline{\underline{Y}}(s) = \mathcal{L}\{y(t)\}$:
 
@@ -787,19 +941,19 @@ Solving an Initial Value Problem (IVP) using the Laplace transform follows a str
 
     Substitute the numerical initial conditions ($y(0), y'(0)$, etc.) directly into the equation at this initial step.
 
-2. Solve Algebraically for Y(s): Reduces the differential problem to polynomial algebra without arbitrary constants
+2. **Solve Algebraically for Y(s): Reduces the differential problem to polynomial algebra without arbitrary constants**
 
     Treat $\overline{\underline{Y}}(s)$ as an algebraic unknown. Collect all terms containing $\overline{\underline{Y}}(s)$ on one side of the equation, factor out $\overline{\underline{Y}}(s)$, and isolate it as a single rational function:$$\overline{\underline{Y}}(s) = \frac{P(s)}{Q(s)}$$
 
     Here, the denominator $Q(s)$ corresponds to the characteristic polynomial of the ODE, while the numerator $P(s)$ contains the combined contributions of the initial conditions and the transformed forcing function.
 
-3. Perform Partial Fraction Decomposition: Decomposes high-order rational expressions into standard transformable units.
+3. **Perform Partial Fraction Decomposition: Decomposes high-order rational expressions into standard transformable units.**
 
     Because table lookup pairs consist of low-degree elementary terms, factor the denominator $Q(s)$ into linear or irreducible quadratic factors, then expand $\overline{\underline{Y}}(s)$ into simpler partial fractions:$$\overline{\underline{Y}}(s) = \frac{A}{s - p_1} + \frac{B}{s - p_2} + \frac{Cs + D}{(s - \alpha)^2 + \beta^2} + \dots$$
 
     Compute the unknown coefficients ($A, B, C, \dots$) using methods such as the Heaviside cover-up technique or polynomial coefficient matching.
 
-4. Take the Inverse Laplace Transform: Transforms the algebraic expression back to the time-domain solution.
+4. **Take the Inverse Laplace Transform: Transforms the algebraic expression back to the time-domain solution.**
 
     Apply the inverse Laplace transform $\mathcal{L}^{-1}\{\cdot\}$ term by term to $\overline{\underline{Y}}(s)$ using standard transform pairs:
     - $\mathcal{L}^{-1}\left\{\frac{1}{s - a}\right\} = e^{at}$
@@ -818,12 +972,136 @@ To solve an ODE using the classical approach, we must follow these steps sequent
 
 As the order of the differential equation increases, Step 4 becomes computationally heavier because we must solve larger systems of simultaneous equations. In contrast, the Laplace transform naturally incorporates the initial conditions from the start, directly yielding the unique solution in a single algebraic workflow.
 
+## Time shift
+
+**Core Workflow for Differential Equations**
+
+To solve an ODE using the Laplace transform:
+1. Transform the equation from the **time domain** ($t$) to the **$s$-domain** via $\mathcal{L}\{\cdot\}$.
+2. Solve the resulting **algebraic equation** for $Y(s)$.
+3. Recover the solution $y(t)$ via the **inverse Laplace transform** $\mathcal{L}^{-1}\{\cdot\}$.
+
+**Why Time-Shifting Is Necessary**
+
+When the forcing function $f(t)$ has a **jump discontinuity** at $t = a$:
+- **Forward Transform:** Direct evaluation requires tedious piecewise integration over $[a, \infty)$.
+- **Inverse Transform:** Without the shifting theorem, terms containing $e^{-as}$ cannot be mapped back using a standard lookup table and would require complex contour integration (Bromwich integral).
+
+> **Intuition:** Time-shifting lets us **decouple** *when* a signal starts ($e^{-as}$) from *what shape* the response has ($F(s)$), allowing us to reuse the standard lookup table for both $\mathcal{L}$ and $\mathcal{L}^{-1}$.
+
+**Mathematical Formulation (Second Shifting Theorem)**
+
+Using the unit step function $u(t - a)$ to turn a signal on at $t = a$ (for $a \ge 0$):
+
+$$\mathcal{L}\{u(t - a)f(t - a)\} = e^{-as}F(s) \quad (a \ge 0)$$
+
+$$\mathcal{L}^{-1}\{e^{-as}F(s)\} = u(t - a)f(t - a) \quad (a \ge 0)$$
+
+where $F(s) = \mathcal{L}\{f(t)\}$.
+
+### Uniqueness of time shift
+
+From the definition of the Laplace transform, we can see that it does not consider negative values of $t$:
+
+$$F(s) = \int_0^\infty f(t)e^{-st}\,dt$$
+
+In other words, the inverse Laplace transform of $F(s)$ can have multiple results because $f(t)$ can take any values for $t < 0$ without changing the integral.
+
+This raises a natural question: how can the Laplace transform have a one-to-one mapping? The key is the **unit step function** $u(t)$.
+
+The unit step function $u(t)$ acts as a switch that stays off ($0$) for $t < 0$ and turns on ($1$) at $t = 0$.
+
+Multiplying a function $f(t)$ by $u(t)$ wipes out its values for $t < 0$ (setting them to $0$), which removes the ambiguity that the integral ignores:
+
+$$u(t)f(t) = \begin{cases} 0, & t < 0 \\ f(t), & t \ge 0 \end{cases}$$
+
+Restricting functions to this form ensures a unique inverse Laplace transform (at all points of continuity).
+
+**Proof (Comparing Both Cases)**
+
+* **With $u(t)$ only:** Because the integration starts at $t = 0$, applying the substitution $\tau = t - a$ pushes the lower limit down to $-a$:
+
+    $$
+    \begin{aligned}
+    \mathcal{L}\{u(t)f(t - a)\}
+    &= \int_{0}^{\infty} f(t - a)e^{-st}\,dt \\
+    &= e^{-as}\int_{-a}^{\infty} f(\tau)e^{-s\tau}\,d\tau \neq e^{-as}F(s)
+    \end{aligned}
+    $$
+
+* **With $u(t - a)$:** Because $u(t - a) = 0$ for $t < a$, the integration starts at $t = a$. Applying the same substitution $\tau = t - a$ shifts the lower limit cleanly from $a$ to $0$:
+
+    $$
+    \begin{aligned}
+    \mathcal{L}\{u(t - a)f(t - a)\}
+    &= \int_{0}^{\infty} u(t - a)f(t - a)e^{-st}\,dt \\
+    &= \int_{a}^{\infty} f(t - a)e^{-st}\,dt \\
+    &= \int_{0}^{\infty} f(\tau)e^{-s(\tau + a)}\,d\tau \\
+    &= e^{-as}\int_{0}^{\infty} f(\tau)e^{-s\tau}\,d\tau \\
+    &= e^{-as}F(s)
+    \end{aligned}
+    $$
 
 
-# Difference between an Integral Transform and a Standard Differential Operator
+#### Why $u(t - a)$ Instead of $u(t)$ for Time Shifting?
 
-- Transform (e.g., Laplace / Fourier): Converts a function $f(t)$ into a new function $F(s)$ in a different domain (variable space)
-- Operator (e.g., Differential / Shift): Maps a function $f(t)$ to another function $g(t)$ within the same domain (variable space)
+If we shift a function $f(t)$ to the right by $a > 0$ and only multiply by $u(t)$, the resulting function $u(t)f(t - a)$ still runs into a problem on the interval $0 \le t < a$.
+
+When $f(t)$ is shifted right by $a$, its original segment on $-a \le t < 0$—information that the unilateral Laplace transform $\mathcal{L}\{f(t)\}$ completely ignored—gets pushed into the integration interval $0 \le t < a$. Because that past segment is not encoded in $F(s)$, $\mathcal{L}\{u(t)f(t - a)\}$ cannot be expressed solely in terms of $F(s)$.
+
+To preserve a clean one-to-one mapping without pulling in discarded past values, we shift the unit step function as well and multiply by **$u(t - a)$**:
+
+$$u(t - a)f(t - a) = \begin{cases} 0, & t < a \\ f(t - a), & t \ge a \end{cases}$$
+
+This wipes out both $t < 0$ and the leaked interval $0 \le t < a$, giving the **Second Shifting Theorem** (Time-Shift Property):
+
+$$\mathcal{L}\{u(t - a)f(t - a)\} = e^{-as}F(s) \quad (a \ge 0)$$
+
+#### Practical Form of the Time-Shift Property: $\mathcal{L}\{u(t - a)f(t)\}$
+
+In practice—especially when solving differential equations—functions are rarely written in the matched form $u(t - a)f(t - a)$. Instead, they usually appear as $u(t - a)f(t)$ (e.g., $u(t - 1)t^2$ or $u(t - \pi)\sin t$), where a signal is simply switched on at $t = a$.
+
+To handle this directly without manually rewriting $f(t)$ in terms of $(t - a)$, we use the alternative form of the **Second Shifting Theorem**:
+
+$$\mathcal{L}\{u(t - a)f(t)\} = e^{-as}\mathcal{L}\{f(t + a)\} \quad (a \ge 0)$$
+
+**Derivation**
+
+Starting from the definition and using the fact that $u(t - a) = 0$ for $t < a$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{u(t - a)f(t)\}
+&= \int_{0}^{\infty} u(t - a)f(t)e^{-st}\,dt \\
+&= \int_{a}^{\infty} f(t)e^{-st}\,dt
+\end{aligned}
+$$
+
+Applying the substitution $\tau = t - a$ (so $t = \tau + a$, $dt = d\tau$, and the lower limit shifts from $a$ to $0$):
+
+$$
+\begin{aligned}
+\int_{a}^{\infty} f(t)e^{-st}\,dt
+&= \int_{0}^{\infty} f(\tau + a)e^{-s(\tau + a)}\,d\tau \\
+&= e^{-as} \int_{0}^{\infty} f(\tau + a)e^{-s\tau}\,d\tau \\
+&= e^{-as}\mathcal{L}\{f(t + a)\}
+\end{aligned}
+$$
+
+*(Equivalently, rewriting $f(t) = f((t - a) + a)$ lets you apply the first form directly by setting $g(t) = f(t + a)$, yielding $\mathcal{L}\{u(t - a)g(t - a)\} = e^{-as}G(s) = e^{-as}\mathcal{L}\{f(t + a)\}$.)*
+
+**Quick Example**
+
+For $u(t - 1)t^2$, we have $a = 1$ and $f(t) = t^2$:
+
+$$
+\begin{aligned}
+\mathcal{L}\{u(t - 1)t^2\}
+&= e^{-s}\mathcal{L}\{(t + 1)^2\} \\
+&= e^{-s}\mathcal{L}\{t^2 + 2t + 1\} \\
+&= e^{-s}\left(\frac{2}{s^3} + \frac{2}{s^2} + \frac{1}{s}\right)
+\end{aligned}
+$$
 
 # Convolution
 

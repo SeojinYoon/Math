@@ -121,3 +121,8 @@ The codomain is the space in which the observed values reside for each element i
     - 일급 함수의 관점: 작은 단위의 순수 함수들을 레고 블록처럼 연결(Composition / Pipeline)하여 복잡한 데이터 변환 흐름을 구축합니다. 이때 개발자의 시선은 개별 변수의 상태 변화가 아니라 ‘규칙과 규칙의 연결 구조’에 머물게 된다.
 
 결국 일급 함수란 수학적 추상화의 핵심인 “연산(규칙)을 대상(객체)으로 승격시키는 사고방식”을 프로그래밍 언어 차원에서 그대로 구현한 장치라고 볼 수 있다.
+
+# Transform and Operator
+
+- Transform (e.g., Laplace / Fourier): Converts a function $f(t)$ into a new function $F(s)$ in a different domain (variable space)
+- Operator (e.g., Differential / Shift): Maps a function $f(t)$ to another function $g(t)$ within the same domain (variable space)

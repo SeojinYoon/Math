@@ -67,3 +67,28 @@ The absolute magnitude and asymptotic stability of the trajectory depend entirel
 - Radial scale factor: $e^{\sigma t} \to \infty$ as $t \to \infty$.
 - Trajectory geometry: With every revolution, the radial distance scales exponentially outward, tracing an **unbounded outward spiral**.
 - System behavior: Driven by positive feedback, the output amplitude explodes to infinity.
+
+# Unit Step Function
+
+The **unit step function** (also called the *Heaviside step function*) acts as an ideal switch that turns a signal from $0$ to $1$ at $t = 0$. It is commonly used to enforce causality ($t \ge 0$) and model sudden inputs.
+
+$$u(t) = \begin{cases} 0, & t < 0 \\ 1, & t \ge 0 \end{cases}$$
+
+## Translation
+
+Replacing $t$ with $t - a$ shifts the switching point to $t = a$, allowing you to model a delayed activation (for $a > 0$) or an earlier start (for $a < 0$).
+
+$$u(t - a) = \begin{cases} 0, & t < a \\ 1, & t \ge a \end{cases}$$
+
+## Unit box function
+
+For $a < b$, subtracting two translated unit step functions turns a signal **on** at $t = a$ and **off** at $t = b$. Multiplying another signal $f(t)$ by $u_{ab}(t)$ isolates $f(t)$ within the window $[a, b)$.
+
+$$
+\begin{aligned}
+u_{ab}(t) &= u_{a}(t) - u_{b}(t) \\
+          &= u(t - a) - u(t - b) \\
+          &= \begin{cases} 0, & t < a \\ 1, & a \le t < b \\ 0, & t \ge b \end{cases}
+\end{aligned}
+$$
+

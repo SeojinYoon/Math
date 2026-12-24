@@ -71,3 +71,30 @@ It is a smooth, invertible mapping between manifolds whose inverse is also smoot
 - Definition: A bijective map $f: M \to N$ such that both $f$ and $f^{-1}$ are infinitely differentiable ($C^\infty$).
 - Local Approximation: While straight lines generally curve globally, the transformation can be locally linearized at any point $\mathbf{x}_0$ via its Jacobian matrix:$$f(\mathbf{x}) \approx f(\mathbf{x}_0) + J_f(\mathbf{x}_0)(\mathbf{x} - \mathbf{x}_0)$$where the Jacobian $J_f$ locally acts as an affine transformation (incorporating local rotation, scaling, and shear).
 - Preserved Invariants: Topological properties (continuity, connectivity, boundaries, number of holes) and smooth differential structure.
+
+# Translation
+
+A **translation** moves a point, shape, or object in a given direction by a fixed distance while preserving its shape and size.
+
+Translation can be defined on both points and functions:
+
+**Translation of a point**
+
+This transformation shifts a point along the axis by $+a$:
+
+$$T_a(t) = t + a$$
+
+**Translation of a function**
+
+This operator produces a new function by shifting the entire graph of $f$ by $+a$ (to the right for $a > 0$):
+
+$$(\mathcal{T}_a f)(t) = f(t - a)$$
+
+**Why the opposite sign?**
+
+Shifting every point $(t, f(t))$ on the graph by $+a$ gives $(t + a, f(t))$. Writing the new coordinate as $t' = t + a$ (so $t = t' - a$) yields:
+
+$$(t,\; f(t)) \xrightarrow{T_a} (t + a,\; f(t)) = (t',\; f(t' - a))$$
+
+Thus, $\mathcal{T}_a f = f \circ T_a^{-1}$: to evaluate the shifted graph at $t'$, we look up the original value at $t' - a$.
+
